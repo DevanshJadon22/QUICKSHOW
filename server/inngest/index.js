@@ -182,30 +182,43 @@ const sendNewShowNotifications=inngest.createFunction(
     {id:"send-new-show-notifications"},
     {event:"app/show.added"},
     async ({event})=>{
+         try{
         const {movieTitle}=event.data;
-
         const users=await User.find({})
 
         for(const user of users){
-            const userEmail=user.email;
-            const userName=user.name;
-
-            const subject= ` 🎬 New Show Added: ${movieTitle}`;
-            const body=`<div style="font-family: Arial, sans-serif; padding: 20px;">
+            // const userEmail=user.email;
+            // const userName=user.name;
+            await sendEmail({
+                    to:user.email,
+                    subject:` 🎬 New Show Added: ${movieTitle}`,
+                    body:`<div style="font-family: Arial, sans-serif; padding: 20px;">
                         <h2>Hi ${userName},</h2>
                         <p>We've just added new show to our library:</p>
                         <h3 style="color: #F84565;">"${movieTitle}"</h3>
                         <p>Visit our website</p>
                         <br/>
                         <p>Thanks,<br/>QuickShow Team</p>
-                    </div> `;
-                await sendEmail({
-                    to:userEmail,
-                    subject,
-                    body,
+                    </div> `,
                 })
-        }
-        return {message:"Notification sent."}
+            }
+            return {message:"Notification sent."}
+         }catch(error){
+            console.error('Error sending Notifications:',error)
+            return {message:"Failed to send notifications"}
+         }
+            // const subject= ` 🎬 New Show Added: ${movieTitle}`;
+            // const body=`<div style="font-family: Arial, sans-serif; padding: 20px;">
+            //             <h2>Hi ${userName},</h2>
+            //             <p>We've just added new show to our library:</p>
+            //             <h3 style="color: #F84565;">"${movieTitle}"</h3>
+            //             <p>Visit our website</p>
+            //             <br/>
+            //             <p>Thanks,<br/>QuickShow Team</p>
+            //         </div> `;
+                
+       // }
+        //return {message:"Notification sent."}
         
     }
 )
