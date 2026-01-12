@@ -193,7 +193,7 @@ const sendNewShowNotifications=inngest.createFunction(
                     to:user.email,
                     subject:` 🎬 New Show Added: ${movieTitle}`,
                     body:`<div style="font-family: Arial, sans-serif; padding: 20px;">
-                        <h2>Hi ${userName},</h2>
+                        <h2>Hi ${user.name},</h2>
                         <p>We've just added new show to our library:</p>
                         <h3 style="color: #F84565;">"${movieTitle}"</h3>
                         <p>Visit our website</p>
