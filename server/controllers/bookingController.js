@@ -83,7 +83,7 @@ export const createBooking=async(req,res)=>{
 
          //run inngest scheduler function to check payment status after 10 minutes   
          await inngest.send({
-            name:"api/checkpayment",
+            name:"app/checkpayment",
             data:{
                 bookingId:booking._id.toString()
             }

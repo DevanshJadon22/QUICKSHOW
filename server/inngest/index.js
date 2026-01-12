@@ -53,7 +53,7 @@ const syncUserUpdation=inngest.createFunction(
 const releaseSeatsandDeleteBooking=inngest.createFunction(
     {id:'release-seats-delete-booking'},
     {event:"app/checkpayment"},
-    async(event,step)=>{
+    async({event,step})=>{
         const tenMinuteLater=new Date(Date.now()+10*60*1000);
         await step.sleepUntil('wait-for-10-minutes',tenMinuteLater);
         await step.run('check-payment-status',async()=>{
@@ -67,7 +67,7 @@ const releaseSeatsandDeleteBooking=inngest.createFunction(
                 });
                 show.markModified('occupiedSeats')
                 await show.save()
-                await booking.findByIdAndDelete(booking._id)
+                await Booking.findByIdAndDelete(booking._id)
             }
         })
     }
