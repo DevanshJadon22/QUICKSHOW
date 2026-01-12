@@ -78,7 +78,7 @@ const releaseSeatsandDeleteBooking=inngest.createFunction(
 const sendBookingConfirmationEmail=inngest.createFunction(
     {id:"send-booking-confirmation-email"},
     {event:"app/show.booked"},
-    async(event,step)=>{
+    async({event,step})=>{
         const {bookingId} = event.data;
 
         const booking=await Booking.findById(bookingId).populate({
