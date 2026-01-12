@@ -92,7 +92,7 @@ const sendBookingConfirmationEmail=inngest.createFunction(
                     <h2>Hi ${booking.user.name},</h2>
                     <p>Your booking for <strong style="color: #F84565;">"${booking.show.movie.title}"</strong> is confirmed. </p>
                     <p>
-                        <strong>Date:</strong> ${new Date(booking.show.showDateTime). toLocaleDateString('en-US', { timezone:'Asia/Kolkata' })}<br/>
+                        <strong>Date:</strong> ${new Date(booking.show.showDateTime).toLocaleDateString('en-US', { timezone:'Asia/Kolkata' })}<br/>
                         <strong>Time:</strong> ${new Date(booking.show.showDateTime).toLocaleTimeString('en-US', { timezone:'Asia/Kolkata' })}                    
                     </p>
                     <p>Enjoy the show! 🍿</p>
@@ -114,7 +114,7 @@ const sendShowReminders=inngest.createFunction(
         //prepare reminder tasks
         const reminderTasks=await step.run("prepare-reminder-tasks",async()=>{
             const shows=await Show.find({
-                showTime:{$gte: windowStart,$lte: in8Hours},
+                showDateTime:{$gte: windowStart,$lte: in8Hours},
             }).populate("movie");
 
             const tasks=[];
@@ -135,7 +135,7 @@ const sendShowReminders=inngest.createFunction(
                         userEmail:user.email,
                         userName:user.name,
                         movieTitle:show.movie.title,
-                        showTime:show.showTime,
+                        showTime:show.showDateTime,
                     })
                 }
             }
@@ -157,7 +157,7 @@ const sendShowReminders=inngest.createFunction(
                           <h3 style="color: #F84565;">"${task.movieTitle}"</h3>
                           <p>
                             is scheduled for <strong>${new Date(task.showTime).toLocaleDateString('en-US', { timezone: 'Asia/Kolkata' })}</strong> at
-                            <strong>${new Date(task.showTime).toLocaleTimestring ('en-US', { timeZone: 'Asia/Kolkata' })}</strong>.
+                            <strong>${new Date(task.showTime).toLocaleTimeString ('en-US', { timeZone: 'Asia/Kolkata' })}</strong>.
                           </p>
                           <p>It starts in approximately <strong>8 hours</strong>- make sure you're ready!</p>
                           <br/>
@@ -180,7 +180,7 @@ const sendShowReminders=inngest.createFunction(
 //inngest function to send notification when an new show is added.
 const sendNewShowNotifications=inngest.createFunction(
     {id:"send-new-show-notifications"},
-    {event:"app.show.added"},
+    {event:"app/show.added"},
     async ({event})=>{
         const {movieTitle}=event.data;
 
@@ -190,7 +190,7 @@ const sendNewShowNotifications=inngest.createFunction(
             const userEmail=user.email;
             const userName=user.name;
 
-            const subject= ` 🎬 New Show Added: ${movie.title}`;
+            const subject= ` 🎬 New Show Added: ${movieTitle}`;
             const body=`<div style="font-family: Arial, sans-serif; padding: 20px;">
                         <h2>Hi ${userName},</h2>
                         <p>We've just added new show to our library:</p>
